@@ -101,6 +101,11 @@ const SPELLS = [
     prompt: 'Dark fantasy D&D spell art, prayer of healing spell, a kneeling paladin praying while soft warm golden-green healing light rains down on a small group of resting wounded companions, gentle divine radiance closing wounds, floating luminous motes of restorative energy, sacred campfire rest atmosphere, abjuration healing magic, no text, no card frame, no borders, no letters, atmospheric magical effect, painterly digital art, cinematic dramatic lighting, dark background',
   },
   {
+    id: '20',
+    filename: 'person-festhalten.png',
+    prompt: 'Dark fantasy D&D spell art, hold person spell, a humanoid warrior frozen mid-motion, completely paralyzed, bound by glowing violet-pink magical chains and arcane enchantment runes locking his limbs in place, rigid statue-like pose, swirling purple compulsion magic in the air, no text, no card frame, no borders, no letters, atmospheric magical effect, painterly digital art, cinematic dramatic lighting, dark background',
+  },
+  {
     id: '19',
     filename: 'schuetzendes-band.png',
     prompt: 'Dark fantasy D&D spell art, warding bond spell, two glowing platinum rings connected by a luminous silver-blue thread of protective magic between a paladin and an ally, a shimmering shared shield aura enveloping both figures, damage flowing through the bond as streaks of light, divine abjuration magic, no text, no card frame, no borders, no letters, atmospheric magical effect, painterly digital art, cinematic dramatic lighting, dark background',
