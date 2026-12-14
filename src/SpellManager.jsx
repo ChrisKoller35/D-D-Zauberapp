@@ -126,6 +126,7 @@ const DEFAULT_SPELLS = [
   { id:"15", name:"Zone der Wahrheit", school:"Verzauberung", level:2, castingTime:"Aktion", save:"CHA", shortDesc:"Sphäre (4,5 m), in der niemand bewusst lügen kann.", fullDesc:"Du erschaffst eine Sphäre der Wahrheit mit 4,5 m Radius, zentriert auf einen Punkt in Reichweite. Jede Kreatur, die die Sphäre beim Wirken oder beim Betreten zum ersten Mal betritt, muss einen CHA-Rettungswurf bestehen. Bei Misslingen kann die Kreatur keine bewusste Lüge äußern, solange sie in der Sphäre ist. Du weißt, ob ein Ziel den Rettungswurf besteht. Eine betroffene Kreatur ist sich des Effekts bewusst und kann daher ausweichende Antworten geben, muss aber wahrheitsgemäß bleiben.", range:"18 m", duration:"10 Minuten", components:"V, S", concentration:false, diceFormula:"", diceNote:"CHA-Rettungswurf gegen SC", imageUrl:"/images/spells/zone-der-wahrheit.png", theme:"radial-gradient(ellipse at 50% 55%, rgba(96,165,250,0.28) 0%, transparent 55%), radial-gradient(circle at 40% 40%, rgba(147,197,253,0.16) 0%, transparent 45%), radial-gradient(circle at 60% 65%, rgba(191,219,254,0.1) 0%, transparent 40%), linear-gradient(170deg, #0a1220 0%, #0d1830 50%, #08111f 100%)" },
   { id:"16", name:"Schutz vor Gut und Böse", school:"Bannmagie", level:1, castingTime:"Aktion", shortDesc:"Schützt eine berührte Kreatur vor bestimmten Kreaturentypen.", fullDesc:"Bis der Zauber endet, ist eine willige Kreatur, die du berührst, vor bestimmten Kreaturentypen geschützt: Aberrationen, Himmlische, Elementare, Feenwesen, Unholde und Untote. Der Schutz gewährt mehrere Vorteile: Kreaturen dieser Typen haben Nachteil auf Angriffswürfe gegen das Ziel. Das Ziel kann von ihnen nicht bezaubert, verängstigt oder besessen werden. Ist das Ziel bereits bezaubert, verängstigt oder besessen, hat es Vorteil auf jeden neuen Rettungswurf gegen den entsprechenden Effekt.", range:"Berührung", duration:"Konzentration, bis zu 10 Minuten", components:"V, S, M (etwas heiliges Wasser oder Silber- und Eisenpulver)", concentration:true, diceFormula:"", diceNote:"Nachteil für Angreifer bestimmter Typen", imageUrl:"/images/spells/schutz-vor-gut-und-boese.png", theme:"radial-gradient(ellipse at 50% 45%, rgba(250,204,21,0.28) 0%, transparent 55%), radial-gradient(circle at 35% 60%, rgba(226,232,240,0.16) 0%, transparent 45%), radial-gradient(circle at 65% 55%, rgba(253,224,71,0.12) 0%, transparent 40%), linear-gradient(160deg, #14130a 0%, #1a1810 50%, #0f0e08 100%)" },
   { id:"20", name:"Person festhalten", school:"Verzauberung", level:2, castingTime:"Aktion", save:"WIS", shortDesc:"Ein Humanoider wird gelähmt (WIS-Rettungswurf).", fullDesc:"Wähle einen Humanoiden, den du in Reichweite sehen kannst. Das Ziel muss einen WIS-Rettungswurf bestehen, sonst ist es für die Dauer gelähmt. Am Ende jedes seiner Züge darf das Ziel den Rettungswurf wiederholen; bei Erfolg endet der Zauber für dieses Ziel. Gelähmt: kann sich nicht bewegen und nicht sprechen, scheitert automatisch bei STR- und GES-Rettungswürfen, Angriffe gegen es haben Vorteil, und jeder Treffer aus 1,5 m Entfernung ist ein kritischer Treffer. Auf höheren Stufen: +1 Humanoider pro Zauberplatz-Stufe über der 2 (Ziele max. 9 m auseinander). Eid-Zauber (Schwur der Vergeltung) – immer vorbereitet.", range:"18 m", duration:"Konzentration, bis zu 1 Minute", components:"V, S, M (gerades Eisenstück)", concentration:true, diceFormula:"", diceNote:"WIS-Rettungswurf gegen SC – gelähmt", imageUrl:"/images/spells/person-festhalten.png", theme:"radial-gradient(ellipse at 50% 50%, rgba(192,132,252,0.3) 0%, transparent 55%), radial-gradient(circle at 30% 40%, rgba(236,72,153,0.16) 0%, transparent 45%), radial-gradient(circle at 70% 60%, rgba(167,139,250,0.12) 0%, transparent 40%), linear-gradient(160deg, #140a1f 0%, #110c1a 50%, #1a0a1f 100%)" },
+  { id:"21", name:"Schwächere Genesung", school:"Bannmagie", level:2, castingTime:"Aktion", shortDesc:"Beende Blind, Taub, Gelähmt oder Vergiftet bei einer berührten Kreatur.", fullDesc:"Du berührst eine Kreatur und beendest einen Zustand deiner Wahl, der auf ihr liegt: Blind, Taub, Gelähmt oder Vergiftet. Keine Konzentration, keine Rettungswürfe – der Zustand endet sofort.", range:"Berührung", duration:"Unmittelbar", components:"V, S", concentration:false, diceFormula:"", diceNote:"Beendet 1 Zustand (Blind/Taub/Gelähmt/Vergiftet)", imageUrl:"/images/spells/schwaechere-genesung.png", theme:"radial-gradient(ellipse at 50% 50%, rgba(45,212,191,0.3) 0%, transparent 55%), radial-gradient(circle at 30% 40%, rgba(226,232,240,0.16) 0%, transparent 45%), radial-gradient(circle at 70% 60%, rgba(94,234,212,0.12) 0%, transparent 40%), linear-gradient(160deg, #061a18 0%, #0a1a1c 50%, #081412 100%)" },
   /* ── Neue Zauber ab Paladin 7 (Preset „Paladin 7 / Hexer 1") ── */
   { id:"17", name:"Erzwungenes Duell", school:"Verzauberung", level:1, castingTime:"Bonusaktion", save:"WIS", shortDesc:"Bonusaktion: Zwinge einen Gegner, sich auf dich zu konzentrieren.", fullDesc:"Bonusaktion. Du forderst eine Kreatur, die du in Reichweite sehen kannst, zum Duell. Das Ziel muss einen WIS-Rettungswurf bestehen. Bei Misslingen hat es für die Dauer Nachteil auf Angriffswürfe gegen andere Kreaturen als dich und kann sich nicht freiwillig auf ein Feld bewegen, das mehr als 9 m von dir entfernt ist. Der Zauber endet, wenn du eine andere Kreatur angreifst, einen Zauber auf einen anderen Feind wirkst, ein Verbündeter dem Ziel Schaden zufügt oder einen schädlichen Zauber darauf wirkt, oder wenn du deinen Zug mehr als 9 m vom Ziel entfernt beendest.", range:"9 m", duration:"Konzentration, bis zu 1 Minute", components:"V", concentration:true, diceFormula:"", diceNote:"WIS-Rettungswurf gegen SC (Bonusaktion)", imageUrl:"/images/spells/erzwungenes-duell.png", theme:"radial-gradient(ellipse at 50% 55%, rgba(244,63,94,0.3) 0%, transparent 55%), radial-gradient(circle at 30% 40%, rgba(251,191,36,0.18) 0%, transparent 45%), radial-gradient(circle at 70% 60%, rgba(190,24,93,0.14) 0%, transparent 40%), linear-gradient(160deg, #1a0810 0%, #140a0f 50%, #1a0c08 100%)" },
   { id:"18", name:"Gebet der Heilung", school:"Bannmagie", level:2, castingTime:"10 Minuten", shortDesc:"10 Min. Gebet: bis zu 5 Kreaturen heilen 2W8 + CHA und erhalten eine kurze Rast.", fullDesc:"Wirkzeit 10 Minuten. Bis zu fünf Kreaturen deiner Wahl, die in Reichweite bleiben, erhalten jeweils Trefferpunkte in Höhe von 2W8 + deinem Zauberwirken-Attributsmodifikator (CHA) zurück. Zusätzlich erhalten sie alle Vorteile einer kurzen Rast. Eine Kreatur kann nicht erneut von diesem Zauber profitieren, bis sie eine lange Rast beendet hat. Auf höheren Stufen: +1W8 Heilung pro Zauberplatz-Stufe über der 2.", range:"9 m", duration:"Unmittelbar", components:"V", concentration:false, diceFormula:"2W8 + CHA", diceNote:"Heilung je Ziel (bis zu 5) + kurze Rast", imageUrl:"/images/spells/gebet-der-heilung.png", theme:"radial-gradient(ellipse at 50% 40%, rgba(253,224,71,0.28) 0%, transparent 55%), radial-gradient(circle at 35% 65%, rgba(52,211,153,0.18) 0%, transparent 45%), radial-gradient(circle at 70% 55%, rgba(167,243,208,0.1) 0%, transparent 40%), linear-gradient(165deg, #0f1508 0%, #0d140f 50%, #141208 100%)" },
@@ -140,26 +141,11 @@ const DEFAULT_SPELLS = [
  *              curse/mark: ob Hexblade-Fluch und Mal des Jägers als Option erscheinen
  */
 const PRESETS = {
-  p5: {
-    id:"p5", label:"Paladin 5 / Hexer 1", subtitle:"Hexer 1 · Paladin 5 — Zauber-Manager",
-    maxHp:96,
-    paladinSlots:{ level1:4, level2:2 },
-    warlockSlots:1,
-    spellIds:["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"],
-    smite:{ stat:"cha", curse:true, mark:true, critPrecise:false },
-    specials:[
-      { id:"s1", name:"Präziser Schlag", subtitle:"Ritter von Solamnia", desc:"Wenn du einen Angriff triffst, kannst du zusätzlich 1W8 Schaden verursachen. Du hast außerdem Vorteil auf Angriffswürfe. Trifft der Angriff nicht, wird keine Aufladung verbraucht (Bonus geht zurück).", maxSlots:2, slots:[true,true], restType:"long", color:"cyan" },
-      { id:"s2", name:"Hexblade's Curse", subtitle:"Hexer", desc:"Bonusaktion: Ziel verfluchen (30 ft, sichtbar, 1 Min). Gegen das Ziel: +3 Schaden (Übungsbonus), Crits auf 19–20. Stirbt das Ziel: 5 HP zurück (Hexer-Stufe 1 + CHA-Mod +4).", maxSlots:1, slots:[true], restType:"short", color:"red" },
-      { id:"s3", name:"Handauflegen", subtitle:"Paladin", desc:"Aktion · Berührung. HP-Pool = Paladin-Stufe × 5. Beliebige Menge HP heilen, oder 5 Punkte für Krankheit/Gift neutralisieren.", pool:true, maxSlots:30, poolCurrent:30, slots:[], restType:"long", color:"green" },
-      { id:"s4", name:"Göttlicher Kanal", subtitle:"Schwur d. Vergeltung", desc:"Schwur der Feindschaft: Bonusaktion, Vorteil auf Angriffe gegen 1 Ziel (1 Min). — Feind bannen: Aktion, 1 Ziel verängstigt & Bewegung 0 (WIS-Rettung).", maxSlots:2, slots:[true,true], restType:"short", color:"amber" },
-      { id:"s5", name:"Streitross beschw. (frei)", subtitle:"Paladin Lvl 5 — Treuer Streitross", desc:"Du hast den Zauber 'Streitross beschwören' stets vorbereitet. Du kannst ihn 1× pro langer Rast wirken, OHNE einen Zauberplatz zu verbrauchen. Weitere Wirkungen kosten einen 2.-Grad-Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"green" },
-      { id:"m1", name:"Sap — Langschwert", subtitle:"Waffenmeisterschaft", desc:"Triffst du eine Kreatur mit dem Langschwert, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
-      { id:"m2", name:"Sap — Speer", subtitle:"Waffenmeisterschaft", desc:"Triffst du eine Kreatur mit dem Speer, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
-    ],
-  },
   p7: {
     id:"p7", label:"Paladin 7 / Hexer 1", subtitle:"Hexer 1 · Paladin 7 — Zauber-Manager",
     maxHp:110,
+    // Gesamtstufe 8 → Übungsbonus +3, CHA 18 (+4) → Zauberangriff +7, SC 15
+    stats:{ cha:18, charismaModifier:4, proficiencyBonus:3, spellAttackBonus:7, spellSaveDC:15 },
     // Paladin 7 = Zauberwirker-Stufe 4 (halbe Paladin-Stufen, aufgerundet – PHB 2024) → 4× Grad 1, 3× Grad 2
     paladinSlots:{ level1:4, level2:3 },
     warlockSlots:1,
@@ -177,8 +163,34 @@ const PRESETS = {
       { id:"s4", name:"Göttlicher Kanal", subtitle:"Schwur d. Vergeltung", desc:"Schwur der Feindschaft: Bonusaktion, Vorteil auf Angriffe gegen 1 Ziel (1 Min). — Feind bannen: Aktion, 1 Ziel verängstigt & Bewegung 0 (WIS-Rettung).", maxSlots:2, slots:[true,true], restType:"short", color:"amber" },
       { id:"s5", name:"Streitross beschw. (frei)", subtitle:"Paladin Lvl 5 — Treuer Streitross", desc:"Du hast den Zauber 'Streitross beschwören' stets vorbereitet. Du kannst ihn 1× pro langer Rast wirken, OHNE einen Zauberplatz zu verbrauchen. Weitere Wirkungen kosten einen 2.-Grad-Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"green" },
       { id:"s6", name:"Niederstreckung (frei)", subtitle:"Paladin Lvl 7", desc:"1× pro langer Rast kannst du 'Göttliche Niederstreckung' wirken, OHNE einen Zauberplatz zu verbrauchen (zählt wie ein Platz des 1. Grades: 2W8 Strahlungsschaden, +1W8 gegen Untote/Unholde). Weitere Niederstreckungen kosten wie gewohnt einen Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"amber" },
-      { id:"m1", name:"Sap — Langschwert", subtitle:"Waffenmeisterschaft", desc:"Triffst du eine Kreatur mit dem Langschwert, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
-      { id:"m2", name:"Sap — Speer", subtitle:"Waffenmeisterschaft", desc:"Triffst du eine Kreatur mit dem Speer, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
+      { id:"m1", name:"Sap — Langschwert", subtitle:"Waffenmeisterschaft", weapon:{ dice:"1W8", stat:"cha", magic:1 }, desc:"Triffst du eine Kreatur mit dem Langschwert, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
+      { id:"m2", name:"Umwerfen — Lanze", subtitle:"Waffenmeisterschaft (noch keine Lanze)", weapon:{ dice:"1W10", stat:"str", magic:0, topple:true }, desc:"Lanze: 1W10 Stich, Reichweite 3 m, schwer, zweihändig (einhändig nur beritten). Meisterschaft Umwerfen: Triffst du eine Kreatur, muss sie einen KON-Rettungswurf gegen SC 8 + Übungsbonus + STR-Mod schaffen, sonst liegt sie am Boden (Angriffe im Nahkampf gegen sie mit Vorteil). Werte gelten, sobald du eine Lanze hast – bei einer magischen Lanze den Bonus im Stift-Menü nachtragen.", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
+    ],
+  },
+  p8: {
+    id:"p8", label:"Paladin 8 / Hexer 1", subtitle:"Hexer 1 · Paladin 8 — Zauber-Manager",
+    maxHp:124,
+    // Gesamtstufe 9 → Übungsbonus +4, Attributssteigerung CHA 20 (+5) → Zauberangriff +9, SC 17
+    stats:{ cha:20, charismaModifier:5, proficiencyBonus:4, spellAttackBonus:9, spellSaveDC:17 },
+    // Paladin 8 = Zauberwirker-Stufe 4 → 4× Grad 1, 3× Grad 2 (unverändert)
+    paladinSlots:{ level1:4, level2:3 },
+    warlockSlots:1,
+    // Hexer: Schauriger Strahl, Magierhand, Schutz vor Gut und Böse, Schild
+    // Paladin: Erzwungenes Duell, Wunden heilen, Schild des Glaubens, Hilfe, Gebet der Heilung, Schützendes Band, Schwächere Genesung
+    // Stets vorbereitet: Göttliche Niederstreckung, Streitross beschwören
+    // Eid-Zauber (Schwur der Vergeltung): Fluch, Mal des Jägers, Person festhalten, Nebelschritt
+    spellIds:["1","2","16","4","17","7","6","8","9","10","12","18","19","21","13","20","14"],
+    // Waffenschaden mit CHA (Hexwaffe): +1 Waffe, +4 CHA → 1W8 + 5
+    smite:{ stat:"cha", curse:true, mark:true, critPrecise:true },
+    specials:[
+      { id:"s1", name:"Präziser Schlag", subtitle:"Ritter von Solamnia", desc:"Wenn du einen Angriff triffst, kannst du zusätzlich 1W8 Schaden verursachen. Du hast außerdem Vorteil auf Angriffswürfe. Trifft der Angriff nicht, wird keine Aufladung verbraucht (Bonus geht zurück).", maxSlots:2, slots:[true,true], restType:"long", color:"cyan" },
+      { id:"s2", name:"Hexblade's Curse", subtitle:"Hexer", desc:"Bonusaktion: Ziel verfluchen (30 ft, sichtbar, 1 Min). Gegen das Ziel: +4 Schaden (Übungsbonus), Crits auf 19–20. Stirbt das Ziel: 6 HP zurück (Hexer-Stufe 1 + CHA-Mod +5).", maxSlots:1, slots:[true], restType:"short", color:"red" },
+      { id:"s3", name:"Handauflegen", subtitle:"Paladin", desc:"Aktion · Berührung. HP-Pool = Paladin-Stufe × 5 (Stufe 8 = 40). Beliebige Menge HP heilen, oder 5 Punkte für Krankheit/Gift neutralisieren.", pool:true, maxSlots:40, poolCurrent:40, slots:[], restType:"long", color:"green" },
+      { id:"s4", name:"Göttlicher Kanal", subtitle:"Schwur d. Vergeltung", desc:"Schwur der Feindschaft: Bonusaktion, Vorteil auf Angriffe gegen 1 Ziel (1 Min). — Feind bannen: Aktion, 1 Ziel verängstigt & Bewegung 0 (WIS-Rettung).", maxSlots:2, slots:[true,true], restType:"short", color:"amber" },
+      { id:"s5", name:"Streitross beschw. (frei)", subtitle:"Paladin Lvl 5 — Treuer Streitross", desc:"Du hast den Zauber 'Streitross beschwören' stets vorbereitet. Du kannst ihn 1× pro langer Rast wirken, OHNE einen Zauberplatz zu verbrauchen. Weitere Wirkungen kosten einen 2.-Grad-Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"green" },
+      { id:"s6", name:"Niederstreckung (frei)", subtitle:"Paladin Lvl 7", desc:"1× pro langer Rast kannst du 'Göttliche Niederstreckung' wirken, OHNE einen Zauberplatz zu verbrauchen (zählt wie ein Platz des 1. Grades: 2W8 Strahlungsschaden, +1W8 gegen Untote/Unholde). Weitere Niederstreckungen kosten wie gewohnt einen Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"amber" },
+      { id:"m1", name:"Sap — Langschwert", subtitle:"Waffenmeisterschaft", weapon:{ dice:"1W8", stat:"cha", magic:1 }, desc:"Triffst du eine Kreatur mit dem Langschwert, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
+      { id:"m2", name:"Umwerfen — Lanze", subtitle:"Waffenmeisterschaft (noch keine Lanze)", weapon:{ dice:"1W10", stat:"str", magic:0, topple:true }, desc:"Lanze: 1W10 Stich, Reichweite 3 m, schwer, zweihändig (einhändig nur beritten). Meisterschaft Umwerfen: Triffst du eine Kreatur, muss sie einen KON-Rettungswurf gegen SC 8 + Übungsbonus + STR-Mod schaffen, sonst liegt sie am Boden (Angriffe im Nahkampf gegen sie mit Vorteil). Werte gelten, sobald du eine Lanze hast – bei einer magischen Lanze den Bonus im Stift-Menü nachtragen.", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
     ],
   },
 };
@@ -432,21 +444,21 @@ function SpecialEditModal({ special, onSave, onClose }) {
 export default function SpellManager() {
   const [stats, setStats] = useState({ str:14, dex:10, con:14, int:8, wis:12, cha:18, proficiencyBonus:3, spellAttackBonus:7, spellSaveDC:15, charismaModifier:4 });
   const [statsOpen, setStatsOpen] = useState(false);
-  const [presetId, setPresetId] = useState("p5");
+  const [presetId, setPresetId] = useState("p7");
   const preset = PRESETS[presetId];
-  const [spells, setSpells] = useState(() => presetSpells(PRESETS.p5));
+  const [spells, setSpells] = useState(() => presetSpells(PRESETS.p7));
   const [selectedSpell, setSelectedSpell] = useState(null);
   const [smiteOptions, setSmiteOptions] = useState({ precise:false, undead:false, curse:false, mark:false, crit:false, rank:1 });
   const [editingSpell, setEditingSpell] = useState(null);
   const [showSpellForm, setShowSpellForm] = useState(false);
-  const [paladinSlots, setPaladinSlots] = useState(() => presetPaladinSlots(PRESETS.p5));
-  const [warlockSlots, setWarlockSlots] = useState(() => Array(PRESETS.p5.warlockSlots).fill(true));
-  const [specials, setSpecials] = useState(() => cloneSpecials(PRESETS.p5));
+  const [paladinSlots, setPaladinSlots] = useState(() => presetPaladinSlots(PRESETS.p7));
+  const [warlockSlots, setWarlockSlots] = useState(() => Array(PRESETS.p7.warlockSlots).fill(true));
+  const [specials, setSpecials] = useState(() => cloneSpecials(PRESETS.p7));
   const [editingSpecial, setEditingSpecial] = useState(null);
   const [filterLevel, setFilterLevel] = useState("all");
   const [expandedSpecial, setExpandedSpecial] = useState(null);
-  const [hp, setHp] = useState(PRESETS.p5.maxHp);
-  const [maxHp, setMaxHp] = useState(PRESETS.p5.maxHp);
+  const [hp, setHp] = useState(PRESETS.p7.maxHp);
+  const [maxHp, setMaxHp] = useState(PRESETS.p7.maxHp);
   const [hpDelta, setHpDelta] = useState("");
   const applyHpDelta = sign => { const n = parseInt(hpDelta, 10); if (isNaN(n) || n <= 0) return; setHp(p => Math.max(0, Math.min(maxHp, p + sign * n))); };
 
@@ -470,6 +482,7 @@ export default function SpellManager() {
     const diff = next.maxHp - maxHp;
     setMaxHp(next.maxHp);
     setHp(p => Math.max(0, Math.min(next.maxHp, p + Math.max(0, diff))));
+    if (next.stats) setStats(p => ({ ...p, ...next.stats }));
     setSelectedSpell(null); setExpandedSpecial(null); setFilterLevel("all");
     setPresetId(id);
   };
@@ -648,7 +661,19 @@ export default function SpellManager() {
                         </button>
                       </div>
                       <div style={{ display:"flex", gap:10, alignItems:"center" }}>
-                        {sp.infoOnly ? (
+                        {sp.infoOnly && sp.weapon ? (()=>{
+                          const w = sp.weapon, mod = w.stat==="cha" ? (stats.charismaModifier||0) : Math.floor(((stats[w.stat]||10)-10)/2);
+                          const hit = (stats.proficiencyBonus||0) + mod + (w.magic||0), dmg = mod + (w.magic||0);
+                          const f = n => (n>=0?"+":"")+n;
+                          return (
+                            <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                              <span style={{ fontSize:12, padding:"4px 10px", borderRadius:10, background:"rgba(251,191,36,0.1)", border:"1px solid rgba(251,191,36,0.3)", color:"#fde68a", fontWeight:700 }}>Treffen {f(hit)}</span>
+                              <span style={{ fontSize:12, padding:"4px 10px", borderRadius:10, background:"rgba(248,113,113,0.1)", border:"1px solid rgba(248,113,113,0.3)", color:"#fca5a5", fontWeight:700 }}>{w.dice} {f(dmg)}{w.versatile ? ` · beidh. ${w.versatile} ${f(dmg)}` : ""}</span>
+                              <span style={{ fontSize:10, alignSelf:"center", color:"#6b7280" }}>({w.stat.toUpperCase()}{w.magic?` · +${w.magic} Waffe`:""})</span>
+                              {w.topple && <span style={{ fontSize:12, padding:"4px 10px", borderRadius:10, background:"rgba(192,132,252,0.1)", border:"1px solid rgba(192,132,252,0.3)", color:"#d8b4fe", fontWeight:700 }}>Umwerfen: KON SC {8 + (stats.proficiencyBonus||0) + mod}</span>}
+                            </div>
+                          );
+                        })() : sp.infoOnly ? (
                           <span style={{ fontSize:11, padding:"4px 10px", borderRadius:10, background:"rgba(34,211,238,0.08)", border:"1px solid rgba(34,211,238,0.25)", color:"#67e8f9", fontWeight:600, letterSpacing:1, textTransform:"uppercase" }}>Passiv</span>
                         ) : sp.pool ? (
                           <div style={{ display:"flex", alignItems:"center", gap:8, padding:"6px 10px", borderRadius:10, background:`rgba(52,211,153,0.07)`, border:`1px solid ${accent}55` }}>

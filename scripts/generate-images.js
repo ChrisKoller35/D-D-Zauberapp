@@ -110,6 +110,11 @@ const SPELLS = [
     filename: 'schuetzendes-band.png',
     prompt: 'Dark fantasy D&D spell art, warding bond spell, two glowing platinum rings connected by a luminous silver-blue thread of protective magic between a paladin and an ally, a shimmering shared shield aura enveloping both figures, damage flowing through the bond as streaks of light, divine abjuration magic, no text, no card frame, no borders, no letters, atmospheric magical effect, painterly digital art, cinematic dramatic lighting, dark background',
   },
+  {
+    id: '21',
+    filename: 'schwaechere-genesung.png',
+    prompt: 'Dark fantasy D&D spell art, lesser restoration spell, a paladin laying a glowing hand on a poisoned and blinded companion, soft silver-teal cleansing light washing sickness and dark venom out of the body as fading black wisps, gentle divine purification, restorative abjuration magic, no text, no card frame, no borders, no letters, atmospheric magical effect, painterly digital art, cinematic dramatic lighting, dark background',
+  },
 ];
 
 async function generateImage(spell) {
