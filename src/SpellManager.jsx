@@ -145,7 +145,7 @@ const PRESETS = {
     id:"p7", label:"Paladin 7 / Hexer 1", subtitle:"Hexer 1 · Paladin 7 — Zauber-Manager",
     maxHp:110,
     // Gesamtstufe 8 → Übungsbonus +3, CHA 18 (+4) → Zauberangriff +7, SC 15
-    stats:{ cha:18, charismaModifier:4, proficiencyBonus:3, spellAttackBonus:7, spellSaveDC:15 },
+    stats:{ str:14, dex:10, con:14, int:8, wis:12, cha:18, charismaModifier:4, proficiencyBonus:3, spellAttackBonus:7, spellSaveDC:15 },
     // Paladin 7 = Zauberwirker-Stufe 4 (halbe Paladin-Stufen, aufgerundet – PHB 2024) → 4× Grad 1, 3× Grad 2
     paladinSlots:{ level1:4, level2:3 },
     warlockSlots:1,
@@ -171,7 +171,7 @@ const PRESETS = {
     id:"p8", label:"Paladin 8 / Hexer 1", subtitle:"Hexer 1 · Paladin 8 — Zauber-Manager",
     maxHp:124,
     // Gesamtstufe 9 → Übungsbonus +4, Attributssteigerung CHA 20 (+5) → Zauberangriff +9, SC 17
-    stats:{ cha:20, charismaModifier:5, proficiencyBonus:4, spellAttackBonus:9, spellSaveDC:17 },
+    stats:{ str:14, dex:10, con:14, int:8, wis:12, cha:20, charismaModifier:5, proficiencyBonus:4, spellAttackBonus:9, spellSaveDC:17 },
     // Paladin 8 = Zauberwirker-Stufe 4 → 4× Grad 1, 3× Grad 2 (unverändert)
     paladinSlots:{ level1:4, level2:3 },
     warlockSlots:1,
@@ -191,6 +191,32 @@ const PRESETS = {
       { id:"s6", name:"Niederstreckung (frei)", subtitle:"Paladin Lvl 7", desc:"1× pro langer Rast kannst du 'Göttliche Niederstreckung' wirken, OHNE einen Zauberplatz zu verbrauchen (zählt wie ein Platz des 1. Grades: 2W8 Strahlungsschaden, +1W8 gegen Untote/Unholde). Weitere Niederstreckungen kosten wie gewohnt einen Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"amber" },
       { id:"m1", name:"Sap — Langschwert", subtitle:"Waffenmeisterschaft", weapon:{ dice:"1W8", stat:"cha", magic:1 }, desc:"Triffst du eine Kreatur mit dem Langschwert, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
       { id:"m2", name:"Umwerfen — Lanze", subtitle:"Waffenmeisterschaft (noch keine Lanze)", weapon:{ dice:"1W10", stat:"str", magic:0, topple:true }, desc:"Lanze: 1W10 Stich, Reichweite 3 m, schwer, zweihändig (einhändig nur beritten). Meisterschaft Umwerfen: Triffst du eine Kreatur, muss sie einen KON-Rettungswurf gegen SC 8 + Übungsbonus + STR-Mod schaffen, sonst liegt sie am Boden (Angriffe im Nahkampf gegen sie mit Vorteil). Werte gelten, sobald du eine Lanze hast – bei einer magischen Lanze den Bonus im Stift-Menü nachtragen.", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
+    ],
+  },
+  /* ── Session-Preset: reiner Paladin 8 (Schwur der Vergeltung) – eigener Charakterbogen, unabhängig von den anderen Presets ── */
+  pal8: {
+    id:"pal8", label:"Paladin 8 (Session)", subtitle:"Paladin 8 · Schwur der Vergeltung — Zauber-Manager",
+    maxHp:120,
+    // Stufe 8 → Übungsbonus +3, STR 20 (+5), CHA 18 (+4) → Zauberangriff +7, SC 15
+    stats:{ str:20, dex:10, con:16, int:8, wis:10, cha:18, charismaModifier:4, proficiencyBonus:3, spellAttackBonus:7, spellSaveDC:15 },
+    // Paladin 8 → 4× Grad 1, 3× Grad 2, keine Hexer-Plätze
+    paladinSlots:{ level1:4, level2:3 },
+    warlockSlots:0,
+    // Vorbereitet: Segen, Wunden heilen, Schild des Glaubens, Hilfe, Gebet der Heilung, Schützendes Band, Zone der Wahrheit
+    // Stets vorbereitet: Göttliche Niederstreckung, Streitross beschwören
+    // Eid-Zauber (Schwur der Vergeltung): Fluch, Mal des Jägers, Person festhalten, Nebelschritt
+    spellIds:["5","7","6","8","9","10","12","18","19","15","13","20","14"],
+    // Waffenschaden mit STR: +1 Waffe, +5 STR → 1W8 + 6
+    // critRoll: Krit = alle Schadenswürfel doppelt würfeln (kein Maximalwert-Bonus) · precise:false = kein Präziser Schlag
+    smite:{ stat:"str", curse:false, mark:true, precise:false, critRoll:true },
+    specials:[
+      { id:"s3", name:"Handauflegen", subtitle:"Paladin", desc:"Bonusaktion · Berührung. HP-Pool = Paladin-Stufe × 5 (Stufe 8 = 40). Beliebige Menge HP heilen, oder 5 Punkte ausgeben, um den Zustand Vergiftet zu entfernen.", pool:true, maxSlots:40, poolCurrent:40, slots:[], restType:"long", color:"green" },
+      { id:"s4", name:"Göttlicher Kanal", subtitle:"Schwur d. Vergeltung", desc:"2× pro langer Rast, nach einer kurzen Rast kommt 1 Anwendung zurück. — Schwur der Feindschaft: beim Ausführen der Angriffsaktion, Vorteil auf Angriffe gegen 1 Ziel in 9 m (1 Min); fällt das Ziel auf 0 TP, kannst du den Schwur auf ein anderes Ziel in 9 m übertragen. — Göttliches Gespür: Bonusaktion, 10 Min lang Himmlische, Unholde und Untote in 18 m wahrnehmen.", maxSlots:2, slots:[true,true], restType:"short", color:"amber" },
+      { id:"s5", name:"Streitross beschw. (frei)", subtitle:"Paladin Lvl 5 — Treuer Streitross", desc:"Du hast den Zauber 'Streitross beschwören' stets vorbereitet. Du kannst ihn 1× pro langer Rast wirken, OHNE einen Zauberplatz zu verbrauchen. Weitere Wirkungen kosten einen 2.-Grad-Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"green" },
+      { id:"s6", name:"Niederstreckung (frei)", subtitle:"Paladins Niederstreckung", desc:"1× pro langer Rast kannst du 'Göttliche Niederstreckung' wirken, OHNE einen Zauberplatz zu verbrauchen (zählt wie ein Platz des 1. Grades: 2W8 Strahlungsschaden, +1W8 gegen Untote/Unholde). Weitere Niederstreckungen kosten wie gewohnt einen Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"amber" },
+      { id:"a1", name:"Aura des Schutzes", subtitle:"Paladin Lvl 6", desc:"Du und Verbündete innerhalb von 3 m erhalten +4 (CHA-Mod) auf alle Rettungswürfe. Die Aura ist inaktiv, solange du kampfunfähig bist.", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
+      { id:"a2", name:"Unerbittlicher Rächer", subtitle:"Schwur d. Vergeltung Lvl 7", desc:"Triffst du eine Kreatur mit einem Gelegenheitsangriff, sinkt ihre Bewegungsrate bis zum Ende des aktuellen Zugs auf 0. Als Teil derselben Reaktion kannst du dich bis zur Hälfte deiner Bewegungsrate bewegen, ohne Gelegenheitsangriffe zu provozieren.", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
+      { id:"m1", name:"Sap — Langschwert", subtitle:"Waffenmeisterschaft", weapon:{ dice:"1W8", stat:"str", magic:1, versatile:"1W10" }, desc:"Triffst du eine Kreatur mit dem Langschwert, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
     ],
   },
 };
@@ -214,6 +240,7 @@ function evaluateDice(formula, stats) {
 
 /* ── Göttliche Niederstreckung (Smite) – Waffe + Smite + Optionen kombinieren ── */
 // Krit-Hausregel: Die zusätzlichen Krit-Würfel zählen immer als Maximalwert (W8 = 8, W6 = 6).
+// Ausnahme: Presets mit smite.critRoll – dort werden beim Krit alle Schadenswürfel doppelt gewürfelt (kein Maximalwert-Bonus).
 // Präziser Schlag beim Krit: je Preset (smite.critPrecise) – Paladin 5 = nicht verdoppelt (Hausregel), Paladin 7 = verdoppelt (Regelwerk).
 function computeSmite(spell, stats, opts, cfg = { stat:"cha", curse:true, mark:true }) {
   const cha = stats.charismaModifier || 0;
@@ -224,6 +251,7 @@ function computeSmite(spell, stats, opts, cfg = { stat:"cha", curse:true, mark:t
   const weaponFlat = 1 + weaponStat;    // +1 Waffe & +Attribut
   if (!cfg.curse) opts = { ...opts, curse:false };        // Option im Preset nicht verfügbar
   if (!cfg.mark) opts = { ...opts, mark:false };
+  if (cfg.precise === false) opts = { ...opts, precise:false };
   const m = /([0-9]+)\s*[Ww]8/.exec(spell.diceFormula || "");
   const baseDice = m ? parseInt(m[1]) : 0;
   const smiteDice = baseDice + ((opts.rank || 1) - 1);   // +1W8 pro höherem Rang
@@ -233,11 +261,13 @@ function computeSmite(spell, stats, opts, cfg = { stat:"cha", curse:true, mark:t
   const markD6 = opts.mark ? 1 : 0;           // Mal des Jägers +1W6
   const totalD8 = weaponDice + smiteDice + preciseDice + undeadDice;
   const flat = weaponFlat + curseFlat;
-  const critBonus = 8 * (weaponDice + smiteDice + undeadDice + (cfg.critPrecise ? preciseDice : 0)) + 6 * markD6;
+  const critRoll = !!cfg.critRoll;   // Krit: Würfel doppelt würfeln statt Maximalwert-Bonus
+  const critBonus = critRoll ? 0 : 8 * (weaponDice + smiteDice + undeadDice + (cfg.critPrecise ? preciseDice : 0)) + 6 * markD6;
   const dice = `${totalD8}W8${markD6 ? ` + ${markD6}W6` : ""}`;
   const formula = `${dice} + ${flat}`;
-  const critFormula = `${dice} + ${flat + critBonus}`;
-  return { formula, critFormula, dice, flat, critBonus, weaponDice, weaponFlat, weaponStat, weaponStatLabel: cfg.stat === "str" ? "STR" : "CHA", smiteDice, preciseDice, undeadDice, curseFlat, markD6, totalD8 };
+  const critDice = critRoll ? `${2 * totalD8}W8${markD6 ? ` + ${2 * markD6}W6` : ""}` : dice;
+  const critFormula = `${critDice} + ${flat + critBonus}`;
+  return { formula, critFormula, dice, critDice, critRoll, flat, critBonus, weaponDice, weaponFlat, weaponStat, weaponStatLabel: cfg.stat === "str" ? "STR" : "CHA", smiteDice, preciseDice, undeadDice, curseFlat, markD6, totalD8 };
 }
 
 /* ── Streitross beschwören – Werteblock (Otherworldly Steed) ── */
@@ -598,7 +628,7 @@ export default function SpellManager() {
                   {[{label:"Paladin Level 1",slots:paladinSlots.level1,toggle:(i)=>togglePSlot(1,i),color:"amber"},
                     {label:"Paladin Level 2",slots:paladinSlots.level2,toggle:(i)=>togglePSlot(2,i),color:"amber"},
                     {label:"Hexer Pact L1",slots:warlockSlots,toggle:toggleWSlot,color:"purple",note:"(kurze Rast)"}
-                  ].map(({label,slots,toggle,color,note})=>(
+                  ].filter(r=>r.slots.length>0).map(({label,slots,toggle,color,note})=>(
                     <div key={label} style={{ display:"flex", alignItems:"center", gap:16, flexWrap:"wrap" }}>
                       <span style={{ fontSize:14, color:"#d1d5db", width:200, flexShrink:0 }}>
                         <span style={{ color:color==="purple"?"#c084fc":"#fbbf24", fontWeight:700 }}>{label.split(" ")[0]}</span>
@@ -835,7 +865,10 @@ export default function SpellManager() {
                 <div style={{ marginBottom:16, padding:16, borderRadius:12, background:"linear-gradient(135deg, rgba(217,119,6,0.12), rgba(120,53,15,0.08))", border:"1px solid rgba(251,191,36,0.25)" }}>
                   <p style={{ fontSize:11, color:"rgba(251,191,36,0.6)", textTransform:"uppercase", letterSpacing:3, marginBottom:6, textAlign:"center" }}>{smiteOptions.crit ? "Gesamtschaden bei Krit" : "Gesamtschaden bei Treffer"}</p>
                   <p style={{ fontSize:36, fontWeight:900, color: smiteOptions.crit ? "#fca5a5" : "#fde68a", textAlign:"center", marginBottom: smiteOptions.crit ? 4 : 12 }}>{smiteOptions.crit ? s.critFormula : s.formula}</p>
-                  {smiteOptions.crit && (
+                  {smiteOptions.crit && s.critRoll && (
+                    <p style={{ fontSize:13, color:"#fecaca", textAlign:"center", marginBottom:12 }}>Alle Würfel doppelt würfeln: <b>{s.critDice}</b> · dann <b>+{s.flat}</b> dazu</p>
+                  )}
+                  {smiteOptions.crit && !s.critRoll && (
                     <p style={{ fontSize:13, color:"#fecaca", textAlign:"center", marginBottom:12 }}>Würfeln: <b>{s.dice}</b> · dann <b>+{s.flat + s.critBonus}</b> dazu (davon +{s.critBonus} Krit-Bonus)</p>
                   )}
                   <div style={{ display:"flex", gap:8, marginBottom:8 }}>
@@ -861,11 +894,11 @@ export default function SpellManager() {
                   <div style={{ padding:"8px 12px", borderRadius:8, background:"rgba(0,0,0,0.25)", marginBottom:12 }}>
                     <Row label={`Langschwert (1W8 +1 +${s.weaponStatLabel})`} value={`1W8 + ${s.weaponFlat}`}/>
                     <Row label={`Göttliche Niederstreckung (Rang ${smiteOptions.rank})`} value={`${s.smiteDice}W8`}/>
-                    <Row label="Präziser Schlag" value="+1W8" dim={!smiteOptions.precise}/>
+                    {preset.smite.precise !== false && <Row label="Präziser Schlag" value="+1W8" dim={!smiteOptions.precise}/>}
                     {preset.smite.curse && <Row label="Hexblade-Fluch" value={`+${stats.proficiencyBonus||0}`} dim={!smiteOptions.curse}/>}
                     {preset.smite.mark && <Row label="Mal des Jägers" value="+1W6" dim={!smiteOptions.mark}/>}
                     <Row label="Untot / Unhold" value="+1W8" dim={!smiteOptions.undead}/>
-                    {smiteOptions.crit && <Row label="Krit-Bonus (max. Zusatzwürfel)" value={`+${s.critBonus}`}/>}
+                    {smiteOptions.crit && (s.critRoll ? <Row label="Krit (alle Würfel doppelt)" value={`+${s.dice}`}/> : <Row label="Krit-Bonus (max. Zusatzwürfel)" value={`+${s.critBonus}`}/>)}
                     <div style={{ height:1, background:"rgba(251,191,36,0.25)", margin:"6px 0" }}/>
                     <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"4px 0" }}>
                       <span style={{ fontSize:14, fontWeight:700, color:"#fde68a" }}>Gesamt würfeln</span>
@@ -873,8 +906,8 @@ export default function SpellManager() {
                     </div>
                   </div>
                   <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
-                    <Check on={smiteOptions.precise} onClick={()=>setSmiteOptions(p=>({...p,precise:!p.precise}))}
-                      label="Präziser Schlag" hint="+1W8 Schaden (Ritter von Solamnia)"/>
+                    {preset.smite.precise !== false && <Check on={smiteOptions.precise} onClick={()=>setSmiteOptions(p=>({...p,precise:!p.precise}))}
+                      label="Präziser Schlag" hint="+1W8 Schaden (Ritter von Solamnia)"/>}
                     {preset.smite.curse && <Check on={smiteOptions.curse} onClick={()=>setSmiteOptions(p=>({...p,curse:!p.curse}))}
                       label="Hexblade-Fluch" hint={`+${stats.proficiencyBonus||0} Schaden (Übungsbonus), Krit auf 19–20`}/>}
                     {preset.smite.mark && <Check on={smiteOptions.mark} onClick={()=>setSmiteOptions(p=>({...p,mark:!p.mark}))}
