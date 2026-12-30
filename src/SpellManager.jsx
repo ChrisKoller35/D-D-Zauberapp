@@ -181,16 +181,17 @@ const PRESETS = {
     // Eid-Zauber (Schwur der Vergeltung): Fluch, Mal des Jägers, Person festhalten, Nebelschritt
     spellIds:["1","2","16","4","17","7","6","8","9","10","12","18","19","21","13","20","14"],
     // Waffenschaden mit CHA (Hexwaffe): +1 Waffe, +4 CHA → 1W8 + 5
-    smite:{ stat:"cha", curse:true, mark:true, critPrecise:true },
+    // weaponSelect: im Niederstreckungs-Rechner zwischen den Waffen (Langschwert / Lanze) umschalten
+    smite:{ stat:"cha", curse:true, mark:true, critPrecise:true, weaponSelect:true },
     specials:[
-      { id:"s1", name:"Präziser Schlag", subtitle:"Ritter von Solamnia", desc:"Wenn du einen Angriff triffst, kannst du zusätzlich 1W8 Schaden verursachen. Du hast außerdem Vorteil auf Angriffswürfe. Trifft der Angriff nicht, wird keine Aufladung verbraucht (Bonus geht zurück).", maxSlots:2, slots:[true,true], restType:"long", color:"cyan" },
+      { id:"s1", name:"Präziser Schlag", subtitle:"Ritter von Solamnia", desc:"Wenn du einen Angriff triffst, kannst du zusätzlich 1W8 Schaden verursachen. Du hast außerdem Vorteil auf Angriffswürfe. Trifft der Angriff nicht, wird keine Aufladung verbraucht (Bonus geht zurück).", maxSlots:3, slots:[true,true,true], restType:"long", color:"cyan" },
       { id:"s2", name:"Hexblade's Curse", subtitle:"Hexer", desc:"Bonusaktion: Ziel verfluchen (30 ft, sichtbar, 1 Min). Gegen das Ziel: +4 Schaden (Übungsbonus), Crits auf 19–20. Stirbt das Ziel: 6 HP zurück (Hexer-Stufe 1 + CHA-Mod +5).", maxSlots:1, slots:[true], restType:"short", color:"red" },
       { id:"s3", name:"Handauflegen", subtitle:"Paladin", desc:"Aktion · Berührung. HP-Pool = Paladin-Stufe × 5 (Stufe 8 = 40). Beliebige Menge HP heilen, oder 5 Punkte für Krankheit/Gift neutralisieren.", pool:true, maxSlots:40, poolCurrent:40, slots:[], restType:"long", color:"green" },
       { id:"s4", name:"Göttlicher Kanal", subtitle:"Schwur d. Vergeltung", desc:"Schwur der Feindschaft: Bonusaktion, Vorteil auf Angriffe gegen 1 Ziel (1 Min). — Feind bannen: Aktion, 1 Ziel verängstigt & Bewegung 0 (WIS-Rettung).", maxSlots:2, slots:[true,true], restType:"short", color:"amber" },
       { id:"s5", name:"Streitross beschw. (frei)", subtitle:"Paladin Lvl 5 — Treuer Streitross", desc:"Du hast den Zauber 'Streitross beschwören' stets vorbereitet. Du kannst ihn 1× pro langer Rast wirken, OHNE einen Zauberplatz zu verbrauchen. Weitere Wirkungen kosten einen 2.-Grad-Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"green" },
       { id:"s6", name:"Niederstreckung (frei)", subtitle:"Paladin Lvl 7", desc:"1× pro langer Rast kannst du 'Göttliche Niederstreckung' wirken, OHNE einen Zauberplatz zu verbrauchen (zählt wie ein Platz des 1. Grades: 2W8 Strahlungsschaden, +1W8 gegen Untote/Unholde). Weitere Niederstreckungen kosten wie gewohnt einen Zauberplatz.", maxSlots:1, slots:[true], restType:"long", color:"amber" },
       { id:"m1", name:"Sap — Langschwert", subtitle:"Waffenmeisterschaft", weapon:{ dice:"1W8", stat:"cha", magic:1 }, desc:"Triffst du eine Kreatur mit dem Langschwert, hat sie Nachteil auf ihren nächsten Angriffswurf bis zum Beginn deines nächsten Zugs. (Treffer reicht — kein Schaden nötig.)", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
-      { id:"m2", name:"Umwerfen — Lanze", subtitle:"Waffenmeisterschaft (noch keine Lanze)", weapon:{ dice:"1W10", stat:"str", magic:0, topple:true }, desc:"Lanze: 1W10 Stich, Reichweite 3 m, schwer, zweihändig (einhändig nur beritten). Meisterschaft Umwerfen: Triffst du eine Kreatur, muss sie einen KON-Rettungswurf gegen SC 8 + Übungsbonus + STR-Mod schaffen, sonst liegt sie am Boden (Angriffe im Nahkampf gegen sie mit Vorteil). Werte gelten, sobald du eine Lanze hast – bei einer magischen Lanze den Bonus im Stift-Menü nachtragen.", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
+      { id:"m2", name:"Umwerfen — Drachenlanze", subtitle:"Waffenmeisterschaft", weapon:{ dice:"1W10", stat:"cha", magic:3, topple:true, dragon:"3W6" }, desc:"Drachenlanze: gegen Drachen zusätzlich 3W6 Schaden. Lanze: 1W10 Stich, Reichweite 3 m, schwer, zweihändig (einhändig nur beritten). Meisterschaft Umwerfen: Triffst du eine Kreatur, muss sie einen KON-Rettungswurf gegen SC 8 + Übungsbonus + CHA-Mod (Hexwaffe) schaffen, sonst liegt sie am Boden (Angriffe im Nahkampf gegen sie mit Vorteil).", infoOnly:true, maxSlots:0, slots:[], restType:"long", color:"cyan" },
     ],
   },
   /* ── Session-Preset: reiner Paladin 8 (Schwur der Vergeltung) – eigener Charakterbogen, unabhängig von den anderen Presets ── */
@@ -242,13 +243,17 @@ function evaluateDice(formula, stats) {
 // Krit-Hausregel: Die zusätzlichen Krit-Würfel zählen immer als Maximalwert (W8 = 8, W6 = 6).
 // Ausnahme: Presets mit smite.critRoll – dort werden beim Krit alle Schadenswürfel doppelt gewürfelt (kein Maximalwert-Bonus).
 // Präziser Schlag beim Krit: je Preset (smite.critPrecise) – Paladin 5 = nicht verdoppelt (Hausregel), Paladin 7 = verdoppelt (Regelwerk).
-function computeSmite(spell, stats, opts, cfg = { stat:"cha", curse:true, mark:true }) {
+function computeSmite(spell, stats, opts, cfg = { stat:"cha", curse:true, mark:true }, weapon = null) {
   const cha = stats.charismaModifier || 0;
   const strMod = Math.floor(((stats.str || 10) - 10) / 2);
   const prof = stats.proficiencyBonus || 0;
-  const weaponDice = 1;          // Langschwert 1W8
-  const weaponStat = cfg.stat === "str" ? strMod : cha;   // Preset: CHA (Hexblade) oder STR
-  const weaponFlat = 1 + weaponStat;    // +1 Waffe & +Attribut
+  const weaponDice = 1;          // Langschwert 1W8 (Standard) oder gewählte Waffe (z. B. Lanze 1W10)
+  const wm = weapon ? /[Ww]([0-9]+)/.exec(weapon.dice || "") : null;
+  const weaponDie = wm ? parseInt(wm[1]) : 8;
+  const statKey = weapon ? weapon.stat : (cfg.stat === "str" ? "str" : "cha");
+  const weaponStat = statKey === "cha" ? cha : Math.floor(((stats[statKey] || 10) - 10) / 2);   // CHA (Hexblade) oder STR
+  const weaponMagic = weapon ? (weapon.magic || 0) : 1;
+  const weaponFlat = weaponMagic + weaponStat;    // +Waffenbonus & +Attribut
   if (!cfg.curse) opts = { ...opts, curse:false };        // Option im Preset nicht verfügbar
   if (!cfg.mark) opts = { ...opts, mark:false };
   if (cfg.precise === false) opts = { ...opts, precise:false };
@@ -259,15 +264,20 @@ function computeSmite(spell, stats, opts, cfg = { stat:"cha", curse:true, mark:t
   const undeadDice = opts.undead ? 1 : 0;     // Untot/Unhold +1W8
   const curseFlat = opts.curse ? prof : 0;    // Hexblade-Fluch +Übungsbonus
   const markD6 = opts.mark ? 1 : 0;           // Mal des Jägers +1W6
-  const totalD8 = weaponDice + smiteDice + preciseDice + undeadDice;
+  const dm = weapon && weapon.dragon && opts.dragon ? /([0-9]+)\s*[Ww]([0-9]+)/.exec(weapon.dragon) : null;
+  const dragonDice = dm ? parseInt(dm[1]) : 0, dragonDie = dm ? parseInt(dm[2]) : 6;   // Drachenlanze: +3W6 gegen Drachen
+  const otherD = weaponDie === 8 ? 0 : weaponDice;     // Waffenwürfel, die keine W8 sind (Lanze W10)
+  const totalD8 = (weaponDie === 8 ? weaponDice : 0) + smiteDice + preciseDice + undeadDice;
   const flat = weaponFlat + curseFlat;
   const critRoll = !!cfg.critRoll;   // Krit: Würfel doppelt würfeln statt Maximalwert-Bonus
-  const critBonus = critRoll ? 0 : 8 * (weaponDice + smiteDice + undeadDice + (cfg.critPrecise ? preciseDice : 0)) + 6 * markD6;
-  const dice = `${totalD8}W8${markD6 ? ` + ${markD6}W6` : ""}`;
+  const critBonus = critRoll ? 0 : weaponDie * weaponDice + 8 * (smiteDice + undeadDice + (cfg.critPrecise ? preciseDice : 0)) + 6 * markD6 + dragonDie * dragonDice;
+  const d6 = markD6 + (dragonDie === 6 ? dragonDice : 0), dragonOther = dragonDie === 6 ? 0 : dragonDice;
+  const diceStr = k => `${otherD ? `${k * otherD}W${weaponDie} + ` : ""}${k * totalD8}W8${d6 ? ` + ${k * d6}W6` : ""}${dragonOther ? ` + ${k * dragonOther}W${dragonDie}` : ""}`;
+  const dice = diceStr(1);
   const formula = `${dice} + ${flat}`;
-  const critDice = critRoll ? `${2 * totalD8}W8${markD6 ? ` + ${2 * markD6}W6` : ""}` : dice;
+  const critDice = critRoll ? diceStr(2) : dice;
   const critFormula = `${critDice} + ${flat + critBonus}`;
-  return { formula, critFormula, dice, critDice, critRoll, flat, critBonus, weaponDice, weaponFlat, weaponStat, weaponStatLabel: cfg.stat === "str" ? "STR" : "CHA", smiteDice, preciseDice, undeadDice, curseFlat, markD6, totalD8 };
+  return { formula, critFormula, dice, critDice, critRoll, flat, critBonus, weaponDice, weaponFlat, weaponStat, weaponDie, weaponMagic, weaponStatLabel: statKey.toUpperCase(), smiteDice, preciseDice, undeadDice, curseFlat, markD6, dragonDice, totalD8 };
 }
 
 /* ── Streitross beschwören – Werteblock (Otherworldly Steed) ── */
@@ -478,7 +488,10 @@ export default function SpellManager() {
   const preset = PRESETS[presetId];
   const [spells, setSpells] = useState(() => presetSpells(PRESETS.p7));
   const [selectedSpell, setSelectedSpell] = useState(null);
-  const [smiteOptions, setSmiteOptions] = useState({ precise:false, undead:false, curse:false, mark:false, crit:false, rank:1 });
+  const [smiteOptions, setSmiteOptions] = useState({ precise:false, undead:false, curse:false, mark:false, dragon:false, crit:false, rank:1 });
+  const [smiteWeaponId, setSmiteWeaponId] = useState(null);   // gewählte Waffe im Niederstreckungs-Rechner (Presets mit smite.weaponSelect)
+  const [dragonWeapons, setDragonWeapons] = useState({});     // "Ziel ist Drache" je Waffe in der Fähigkeiten-Liste (Drachenlanze)
+  const [critWeapons, setCritWeapons] = useState({});         // Krit-Anzeige je Waffe in der Fähigkeiten-Liste
   const [editingSpell, setEditingSpell] = useState(null);
   const [showSpellForm, setShowSpellForm] = useState(false);
   const [paladinSlots, setPaladinSlots] = useState(() => presetPaladinSlots(PRESETS.p7));
@@ -695,10 +708,20 @@ export default function SpellManager() {
                           const w = sp.weapon, mod = w.stat==="cha" ? (stats.charismaModifier||0) : Math.floor(((stats[w.stat]||10)-10)/2);
                           const hit = (stats.proficiencyBonus||0) + mod + (w.magic||0), dmg = mod + (w.magic||0);
                           const f = n => (n>=0?"+":"")+n;
+                          const crit = !!critWeapons[sp.id], critRoll = !!preset.smite.critRoll;
+                          // Krit ohne Smite: Hausregel = Zusatzwürfel zählt als Maximalwert · critRoll-Presets = Würfel doppelt würfeln
+                          const dragon = !!(w.dragon && dragonWeapons[sp.id]);
+                          const dr = dragon ? /([0-9]+)\s*[Ww]([0-9]+)/.exec(w.dragon) : null, drN = dr ? parseInt(dr[1]) : 0, drDie = dr ? parseInt(dr[2]) : 0;
+                          const dmgText = d => { const m = /([0-9]+)\s*[Ww]([0-9]+)/.exec(d); if (!m) return `${d} ${f(dmg)}`; const n = parseInt(m[1]), die = parseInt(m[2]), k = crit && critRoll ? 2 : 1;
+                            return `${k*n}W${die}${drN ? ` + ${k*drN}W${drDie}` : ""} ${f(dmg + (crit && !critRoll ? n*die + drN*drDie : 0))}`; };
                           return (
                             <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
                               <span style={{ fontSize:12, padding:"4px 10px", borderRadius:10, background:"rgba(251,191,36,0.1)", border:"1px solid rgba(251,191,36,0.3)", color:"#fde68a", fontWeight:700 }}>Treffen {f(hit)}</span>
-                              <span style={{ fontSize:12, padding:"4px 10px", borderRadius:10, background:"rgba(248,113,113,0.1)", border:"1px solid rgba(248,113,113,0.3)", color:"#fca5a5", fontWeight:700 }}>{w.dice} {f(dmg)}{w.versatile ? ` · beidh. ${w.versatile} ${f(dmg)}` : ""}</span>
+                              <span style={{ fontSize:12, padding:"4px 10px", borderRadius:10, background:"rgba(248,113,113,0.1)", border:"1px solid rgba(248,113,113,0.3)", color:"#fca5a5", fontWeight:700 }}>{crit ? "Krit: " : ""}{dmgText(w.dice)}{w.versatile ? ` · beidh. ${dmgText(w.versatile)}` : ""}</span>
+                              {w.dragon && <button onClick={()=>setDragonWeapons(p=>({...p,[sp.id]:!p[sp.id]}))} title={`Ziel ist ein Drache: +${w.dragon} Schaden`} style={{ fontSize:12, padding:"4px 10px", borderRadius:10, cursor:"pointer", fontWeight:700,
+                                background: dragon ? "linear-gradient(135deg,#34d399,#047857)" : "rgba(17,24,39,0.5)", border: dragon ? "1px solid transparent" : "1px solid rgba(75,85,99,0.5)", color: dragon ? "#fff" : "#cbd5e1" }}>🐉 Drache</button>}
+                              <button onClick={()=>setCritWeapons(p=>({...p,[sp.id]:!p[sp.id]}))} title="Schaden bei kritischem Treffer (ohne Niederstreckung)" style={{ fontSize:12, padding:"4px 10px", borderRadius:10, cursor:"pointer", fontWeight:700,
+                                background: crit ? "linear-gradient(135deg,#f87171,#b91c1c)" : "rgba(17,24,39,0.5)", border: crit ? "1px solid transparent" : "1px solid rgba(75,85,99,0.5)", color: crit ? "#fff" : "#cbd5e1" }}>⚡ Krit</button>
                               <span style={{ fontSize:10, alignSelf:"center", color:"#6b7280" }}>({w.stat.toUpperCase()}{w.magic?` · +${w.magic} Waffe`:""})</span>
                               {w.topple && <span style={{ fontSize:12, padding:"4px 10px", borderRadius:10, background:"rgba(192,132,252,0.1)", border:"1px solid rgba(192,132,252,0.3)", color:"#d8b4fe", fontWeight:700 }}>Umwerfen: KON SC {8 + (stats.proficiencyBonus||0) + mod}</span>}
                             </div>
@@ -765,7 +788,7 @@ export default function SpellManager() {
               const lc = sp.level===0?"107,114,128":sp.level===1?"251,191,36":"168,85,247";
               const dv = evaluateDice(sp.diceFormula, stats);
               return (
-                <button key={sp.id} onClick={()=>{setSmiteOptions({precise:false,undead:false,curse:false,mark:false,crit:false,rank:1});setSelectedSpell(sp);}} className="chov"
+                <button key={sp.id} onClick={()=>{setSmiteOptions({precise:false,undead:false,curse:false,mark:false,dragon:false,crit:false,rank:1});setSelectedSpell(sp);}} className="chov"
                   style={{ textAlign:"left", borderRadius:16, overflow:"hidden", cursor:"pointer", background:"rgba(15,15,30,0.5)", border:"1px solid rgba(251,191,36,0.08)", padding:0, color:"inherit" }}>
                   <div style={{ height:120, width:"100%", display:"flex", alignItems:"center", justifyContent:"center", position:"relative", overflow:"hidden", background:sp.imageUrl?`url(${sp.imageUrl}) center/cover`:sp.theme||`linear-gradient(135deg, rgba(${lc},0.15), rgba(10,10,18,0.8))` }}>
                     {!sp.imageUrl && !sp.theme && <SparkleIcon size={36} color="rgba(107,114,128,0.3)"/>}
@@ -839,7 +862,10 @@ export default function SpellManager() {
             {selectedSpell.name && selectedSpell.name.includes("Streitross") && <SteedBlock stats={stats}/>}
 
             {selectedSpell.name && selectedSpell.name.includes("Niederstreck") && (()=>{
-              const s = computeSmite(selectedSpell, stats, smiteOptions, preset.smite);
+              const smiteWeapons = preset.smite.weaponSelect ? specials.filter(x => x.weapon).map(x => ({ id:x.id, name:x.name.split(" — ").pop(), ...x.weapon })) : [];
+              const smiteWeapon = smiteWeapons.find(w => w.id === smiteWeaponId) || smiteWeapons[0] || null;
+              const s = computeSmite(selectedSpell, stats, smiteOptions, preset.smite, smiteWeapon);
+              const weaponName = smiteWeapon ? smiteWeapon.name : "Langschwert";
               const Row = ({label, value, dim}) => (
                 <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"4px 0", opacity: dim?0.5:1 }}>
                   <span style={{ fontSize:13, color:"#cbd5e1" }}>{label}</span>
@@ -871,6 +897,18 @@ export default function SpellManager() {
                   {smiteOptions.crit && !s.critRoll && (
                     <p style={{ fontSize:13, color:"#fecaca", textAlign:"center", marginBottom:12 }}>Würfeln: <b>{s.dice}</b> · dann <b>+{s.flat + s.critBonus}</b> dazu (davon +{s.critBonus} Krit-Bonus)</p>
                   )}
+                  {smiteWeapons.length > 1 && (
+                    <div style={{ display:"flex", gap:8, marginBottom:8 }}>
+                      {smiteWeapons.map(w=>{ const on = smiteWeapon.id===w.id; return (
+                        <button key={w.id} onClick={()=>setSmiteWeaponId(w.id)} style={{ flex:1, padding:"10px 12px", borderRadius:10, cursor:"pointer", fontSize:14, fontWeight:700,
+                          background: on ? "linear-gradient(135deg,#67e8f9,#0891b2)" : "rgba(17,24,39,0.5)",
+                          border: on ? "none" : "1px solid rgba(75,85,99,0.4)",
+                          color: on ? "#06202a" : "#cbd5e1" }}>
+                          {w.name} ({w.dice})
+                        </button>
+                      ); })}
+                    </div>
+                  )}
                   <div style={{ display:"flex", gap:8, marginBottom:8 }}>
                     {[1,2].map(rk=>(
                       <button key={rk} onClick={()=>setSmiteOptions(p=>({...p,rank:rk}))} style={{ flex:1, padding:"10px 12px", borderRadius:10, cursor:"pointer", fontSize:14, fontWeight:700,
@@ -892,12 +930,13 @@ export default function SpellManager() {
                     ))}
                   </div>
                   <div style={{ padding:"8px 12px", borderRadius:8, background:"rgba(0,0,0,0.25)", marginBottom:12 }}>
-                    <Row label={`Langschwert (1W8 +1 +${s.weaponStatLabel})`} value={`1W8 + ${s.weaponFlat}`}/>
+                    <Row label={`${weaponName} (1W${s.weaponDie}${s.weaponMagic ? ` +${s.weaponMagic}` : ""} +${s.weaponStatLabel})`} value={`1W${s.weaponDie} + ${s.weaponFlat}`}/>
                     <Row label={`Göttliche Niederstreckung (Rang ${smiteOptions.rank})`} value={`${s.smiteDice}W8`}/>
                     {preset.smite.precise !== false && <Row label="Präziser Schlag" value="+1W8" dim={!smiteOptions.precise}/>}
                     {preset.smite.curse && <Row label="Hexblade-Fluch" value={`+${stats.proficiencyBonus||0}`} dim={!smiteOptions.curse}/>}
                     {preset.smite.mark && <Row label="Mal des Jägers" value="+1W6" dim={!smiteOptions.mark}/>}
                     <Row label="Untot / Unhold" value="+1W8" dim={!smiteOptions.undead}/>
+                    {smiteWeapon && smiteWeapon.dragon && <Row label={`Drache (${weaponName})`} value={`+${smiteWeapon.dragon}`} dim={!smiteOptions.dragon}/>}
                     {smiteOptions.crit && (s.critRoll ? <Row label="Krit (alle Würfel doppelt)" value={`+${s.dice}`}/> : <Row label="Krit-Bonus (max. Zusatzwürfel)" value={`+${s.critBonus}`}/>)}
                     <div style={{ height:1, background:"rgba(251,191,36,0.25)", margin:"6px 0" }}/>
                     <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"4px 0" }}>
@@ -914,6 +953,8 @@ export default function SpellManager() {
                       label="Mal des Jägers" hint="+1W6 Schaden pro Waffentreffer"/>}
                     <Check on={smiteOptions.undead} onClick={()=>setSmiteOptions(p=>({...p,undead:!p.undead}))}
                       label="Ziel ist Untot / Unhold" hint="+1W8 Strahlungsschaden"/>
+                    {smiteWeapon && smiteWeapon.dragon && <Check on={smiteOptions.dragon} onClick={()=>setSmiteOptions(p=>({...p,dragon:!p.dragon}))}
+                      label="Ziel ist ein Drache" hint={`+${smiteWeapon.dragon} Schaden (${weaponName})`}/>}
                   </div>
                 </div>
               );
